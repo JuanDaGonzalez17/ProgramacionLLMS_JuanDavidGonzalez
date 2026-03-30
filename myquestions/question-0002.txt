@@ -1,0 +1,25 @@
+Problema: Detección de Cambio de Régimen en Señales Biomecánicas con Segmentación por Ventanas Adaptativas
+Contexto
+En el análisis de movimiento humano (biomecánica deportiva), los sensores inerciales registran la aceleración de atletas durante una carrera.
+Una señal de aceleración tiene regímenes distintos: arranque, velocidad crucero y desaceleración. Detectar cuándo cambia el régimen es clave para personalizar el entrenamiento.
+Tu tarea es implementar una función que, dada una señal de aceleración univariada, la divida en ventanas deslizantes de tamaño fijo, extraiga features estadísticas de cada ventana, y luego use Agglomerative Clustering para etiquetar automáticamente el régimen de cada ventana.
+La función retorna un array con la etiqueta de régimen asignada a cada ventana.
+
+Especificación de la Función
+def detectar_regimenes(df, col, ventana, n_regimenes)
+Argumentos:
+
+df (pd.DataFrame): DataFrame con al menos una columna de señal numérica continua.
+col (str): Nombre de la columna que contiene la señal de aceleración.
+ventana (int): Tamaño de cada ventana deslizante sin solapamiento.
+n_regimenes (int): Número de regímenes (clusters) a detectar.
+
+Retorna: np.ndarray de forma (n_ventanas,) con etiquetas enteras de régimen, donde n_ventanas = len(df) // ventana.
+
+
+Restricciones
+
+- Usar únicamente pandas, numpy y sklearn (StandardScaler y AgglomerativeClustering).
+- La segmentación en ventanas debe hacerse con operaciones vectorizadas de numpy sin loops sobre filas individuales. Se recomienda usar reshape.
+- Las filas sobrantes que no completan una ventana deben descartarse silenciosamente.
+- No usar scipy, tslearn ni ninguna librería de series temporales.

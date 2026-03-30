@@ -1,0 +1,25 @@
+Problema: Análisis de Cohortes con Curvas de Supervivencia Aproximadas
+Contexto
+
+En estudios de retención de usuarios en plataformas de videojuegos en línea, es común analizar cuánto tiempo permanecen activos los jugadores antes de abandonar la plataforma ("churn"). Una técnica útil es estimar la tasa de supervivencia acumulada por cohorte de jugadores usando un enfoque no paramétrico simplificado (similar al estimador de Kaplan-Meier), combinado con clustering para agrupar cohortes con comportamientos similares.
+Se te proporciona un DataFrame con registros de sesiones de jugadores. Cada fila representa un jugador con su cohorte de registro, el número de días que estuvo activo antes de abandonar, y si el evento de churn fue observado o está censurado (el jugador aún está activo).
+Tu tarea es, para cada cohorte, estimar la mediana de supervivencia (el día en que el 50% de los jugadores de esa cohorte ya abandonó), y luego aplicar KMeans clustering sobre esas medianas junto con el tamaño de cada cohorte, para agrupar las cohortes en k grupos de comportamiento similar. La función debe retornar un array con la etiqueta de cluster asignada a cada cohorte, en el mismo orden en que aparecen las cohortes únicas al hacer df['cohort'].unique().
+
+def cluster_cohorts_by_survival(df: pd.DataFrame, k: int) -> np.ndarray:
+
+Argumentos:
+
+Parámetros:	
+df, su tipo es: pd.DataFrame
+Es un DataFrame con columnas: 'cohort' (str), 'days_active' (int, días hasta churn o censura), 'churned' (int, 1 si hubo churn, 0 si censurado)
+
+k, su tipo es: int
+Es el número de clusters para KMeans
+
+Retorna: np.ndarray de forma (n_cohorts,) con las etiquetas de cluster (int) para cada cohorte única.
+
+Las restricciones son:
+
+- Usar únicamente pandas, numpy y sklearn (se permiten KMeans y StandardScaler).
+- No usar librerías externas de supervivencia como lifelines o scikit-survival.
+- El estimador de Kaplan-Meier debe implementarse manualmente con numpy/pandas.

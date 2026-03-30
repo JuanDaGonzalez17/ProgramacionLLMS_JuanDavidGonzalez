@@ -1,0 +1,25 @@
+Problema: Calibración de Modelos de Regresión por Submuestras Geográficas con Validación Espacial
+Contexto
+En epidemiología ambiental, los modelos globales de regresión suelen fallar porque las relaciones entre variables cambian según la región geográfica (no estacionariedad espacial).
+Por ejemplo, la relación entre contaminación del aire y casos respiratorios puede ser muy diferente en zonas costeras versus zonas montañosas.
+Tu tarea es implementar una función que, dado un DataFrame con coordenadas geográficas y variables numéricas, divida el espacio geográfico en celdas de una cuadrícula regular, entrene un modelo de regresión Ridge independiente por celda, y retorne un array con el error absoluto medio (MAE) de cada celda evaluado sobre sus propios datos.
+
+Especificación de la Función
+def calibrar_por_celda(df, lat_col, lon_col, target_col, n_celdas, alpha)
+Argumentos:
+
+df (pd.DataFrame): DataFrame con coordenadas geográficas, features numéricas y una columna objetivo. No contiene valores nulos.
+lat_col (str): Nombre de la columna de latitud.
+lon_col (str): Nombre de la columna de longitud.
+target_col (str): Nombre de la columna objetivo continua.
+n_celdas (int): Número de divisiones por eje para la cuadrícula. Se generan n_celdas x n_celdas celdas en total.
+alpha (float): Parámetro de regularización para el modelo Ridge.
+
+Retorna: np.ndarray de forma (n_celdas * n_celdas,) con el MAE de cada celda en orden fila por fila (primero todas las celdas de la primera fila de la cuadrícula, luego la segunda, etc.). Para celdas sin observaciones, el MAE debe ser np.nan.
+
+Restricciones
+
+- Usar únicamente pandas, numpy y sklearn (StandardScaler y Ridge).
+- La cuadrícula debe construirse con np.linspace y pd.cut, sin loops sobre filas individuales del DataFrame.
+- El escalado debe hacerse con fit_transform sobre cada celda de forma independiente, no global.
+- No usar scipy, geopandas ni ninguna librería geoespacial.

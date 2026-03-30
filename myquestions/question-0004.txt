@@ -1,0 +1,25 @@
+Problema: Estimación de Curvas de Aprendizaje por Submuestreo Progresivo con Diagnóstico Automático
+
+Contexto
+En proyectos de datos con presupuesto limitado de recolección, una pregunta crítica es: ¿cuántos datos necesito realmente para que mi modelo sea suficientemente bueno? La curva de aprendizaje responde esto entrenando el modelo con fracciones crecientes del dataset y midiendo cómo evoluciona el error. Si el error ya no mejora al agregar más datos, recolectar más es un desperdicio.
+Tu tarea es implementar una función que, dado un DataFrame, entrene un modelo de Gradient Boosting con fracciones crecientes del conjunto de entrenamiento, calcule el RMSE en un conjunto de prueba fijo para cada fracción, y retorne un único número entero: el índice de la fracción a partir de la cual el modelo se considera convergido (cuando la mejora relativa en RMSE entre fracciones consecutivas cae por debajo de un umbral).
+
+Especificación de la Función
+def detectar_convergencia(df, target_col, fracciones, umbral, random_state)
+Argumentos:
+
+df (pd.DataFrame): DataFrame con columnas numéricas sin valores nulos.
+target_col (str): Nombre de la columna objetivo continua.
+fracciones (list): Lista de floats en orden ascendente, cada uno entre 0 y 1, representando la fracción del conjunto de entrenamiento a usar. Por ejemplo [0.1, 0.2, 0.4, 0.6, 0.8, 1.0].
+umbral (float): Mejora relativa mínima entre fracciones consecutivas. Si la mejora es menor a este umbral, se considera convergido.
+random_state (int): Semilla para reproducibilidad.
+
+Retorna: int con el índice dentro de la lista fracciones donde se detectó la convergencia por primera vez. Si nunca converge, retornar len(fracciones) - 1.
+
+Restricciones
+
+- Usar únicamente pandas, numpy y sklearn (train_test_split, StandardScaler, GradientBoostingRegressor).
+- El conjunto de prueba debe ser fijo para todas las fracciones. Solo el tamaño del entrenamiento varía.
+- El RMSE debe calcularse manualmente con numpy, sin usar mean_squared_error de sklearn.
+- No usar learning_curve de sklearn ni ninguna función que automatice este proceso.
+- La función debe retornar un int nativo de Python, no un np.int64.
